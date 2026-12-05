@@ -94,7 +94,7 @@ export const experience: Experience[] = [
     company: "Blkat.io",
     role: "Software Engineering Lead (Contract)",
     start: "Dec 2023",
-    end: "May 2026",
+    end: "Present",
     location: "Atlanta, GA, USA (Remote)",
     summary:
       "Led engineering on a US social and events platform across web and mobile.",
@@ -103,6 +103,7 @@ export const experience: Experience[] = [
       "Shipped the iOS and Android apps with Apple and Google sign-in, push notifications, in-app purchases and over-the-air updates, sharing stores, schemas and the API client with the web monorepo.",
       "Built payments on Stripe Checkout and Connect for vendor payouts plus Apple/Google in-app purchases, with reconciliation audits and webhook integrations for 4+ ticketing partners (Eventbrite, Humanitix).",
       "Built a horizontally scalable chat service on Redis pub/sub and a server-side event-pass generator (Next.js + Canvas) used across 4+ concurrent events.",
+      "Led the platform full time until Aug 2026 and have been on a maintenance retainer since: built a Next.js leads hub that merges Postgres and MongoDB contacts with deduplication, suppressions and CSV export, and extended the admin console with event registration controls, door teams, email campaigns and attendance exports.",
     ],
     stack: ["React", "Vite", "Express", "Socket.io", "Expo", "Next.js", "Prisma", "Redis", "Stripe Connect", "Apple / Google IAP"],
     links: [
