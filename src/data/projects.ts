@@ -1,14 +1,19 @@
-// Projects — open-source work + shipped client products.
+// Projects: own products, open-source work and shipped client products.
 // Screenshots are imported so Astro can optimize them (WebP/AVIF, srcset).
 // OSS tools without a screenshot render a code-motif card instead (image: null).
 
 import type { ImageMetadata } from "astro";
 import blkat from "../assets/projects/blkat.png";
 import byinks from "../assets/projects/byinksmarketing.png";
+import citrava from "../assets/projects/citravaglobal.png";
+import gritgateway from "../assets/projects/gritgateway.png";
+import hommesalon from "../assets/projects/hommesalon.png";
+import hopedelivery from "../assets/projects/hopedelivery.png";
 import podx from "../assets/projects/podx.png";
 import royalti from "../assets/projects/royalti.png";
 import shortlet from "../assets/projects/shortlet.png";
 import sportboo from "../assets/projects/sportboo.png";
+import umbrelar from "../assets/projects/umbrelar.png";
 
 export interface ProjectLink {
   label: string;
@@ -31,17 +36,64 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  // ── Own products ─────────────────────────────────────────────────────────
+  {
+    slug: "umbrelar",
+    name: "Umbrelar",
+    type: "product",
+    tag: "AI marketing platform",
+    period: "Jul 2026 – Present",
+    summary: "An AI marketing platform that creates, publishes and sells for small businesses. US company registered in Wyoming.",
+    description:
+      "My own AI marketing company, registered in Wyoming, US. It turns a business brief into branded flyers, videos and captions, publishes them to Facebook, Instagram, TikTok, Threads, YouTube and LinkedIn, launches ad campaigns and runs a WhatsApp AI sales inbox. 14 agent specs on the Vercel AI SDK are routed through Cloudflare AI Gateway and OpenRouter with model fallback, per-tenant cost tagging and budget caps. Every generated asset passes a vision-QA loop scored in Langfuse, and a TypeScript monorepo with 470+ test files keeps it honest.",
+    stack: ["TypeScript", "Vercel AI SDK", "Cloudflare AI Gateway", "OpenRouter", "Langfuse", "Sentry"],
+    image: umbrelar,
+    links: [
+      { label: "Visit site", href: "https://umbrelar.com", kind: "demo" },
+      { label: "App", href: "https://app.umbrelar.com", kind: "demo" },
+    ],
+    featured: true,
+  },
+  {
+    slug: "hommesalon",
+    name: "HommeSalon",
+    type: "product",
+    tag: "Escrow booking marketplace",
+    period: "Aug – Dec 2026",
+    summary: "Book barbers, stylists and beauticians, with payment held in escrow until the job is done.",
+    description:
+      "A marketplace for booking barbers, stylists and beauticians, with payment held in escrow until the job is done (Express + Drizzle + PostgreSQL + Redis/BullMQ, React + TanStack Query, 34 tables). All money rules live in one package shared by API and web. Every transfer checks five invariants inside the transaction, partial unique indexes make a double release impossible, and an idempotent reconcile sweep replaces timers so crashed workers lose nothing.",
+    stack: ["Express", "Drizzle", "PostgreSQL", "Redis", "BullMQ", "React", "TanStack Query"],
+    image: hommesalon,
+    links: [{ label: "Visit site", href: "https://hommesalon.com", kind: "demo" }],
+    featured: true,
+  },
+
   // ── Open source ──────────────────────────────────────────────────────────
+  {
+    slug: "fyngarin",
+    name: "Fyngarin",
+    type: "oss",
+    tag: "Hand-gesture control for macOS",
+    period: "Nov – Dec 2026",
+    summary: "A native macOS app that turns the camera into a touchscreen.",
+    description:
+      "About 9.7K lines of Swift on Apple Vision and AVFoundation: pinch to click, drag, scroll and zoom, plus on-device voice commands. A safety layer guards against accidental input, with 86 XCTest cases and CI.",
+    stack: ["Swift", "Apple Vision", "AVFoundation", "XCTest", "GitHub Actions"],
+    image: null,
+    links: [{ label: "GitHub", href: "https://github.com/iEmmanuel104/fyngarin", kind: "repo" }],
+    featured: true,
+  },
   {
     slug: "deployx",
     name: "DeployX",
     type: "oss",
     tag: "Self-hosted PaaS",
-    period: "2026 — Present",
-    summary: "A Railway-like self-hosted platform-as-a-service, built secure by design.",
+    period: "Apr 2026 – Present",
+    summary: "A self-hosted deployment platform, built secure by design.",
     description:
-      "A self-hosted PaaS with automated TLS, container hardening and per-project AES-256-GCM secret encryption. A secure build pipeline (Nixpacks, parameterized exec, Zod gates, JWT auth, IP rate-limiting) prevents 7 of 11 known Coolify CVE classes. Unified CLI + web dashboard + Fastify API across 11 packages and 42 routes.",
-    stack: ["Turborepo", "Fastify", "SvelteKit 5", "Drizzle", "SQLite WAL", "Docker", "Traefik v3", "Commander.js"],
+      "A self-hosted deployment platform (Fastify + SvelteKit + Drizzle + Docker + Traefik) with automatic TLS, container hardening and encrypted per-project secrets. The build pipeline closes 7 of 11 known vulnerability classes found in a comparable tool.",
+    stack: ["Fastify", "SvelteKit", "Drizzle", "Docker", "Traefik"],
     image: null,
     links: [{ label: "GitHub", href: "https://github.com/iEmmanuel104/deployx", kind: "repo" }],
     featured: true,
@@ -50,31 +102,14 @@ export const projects: Project[] = [
     slug: "ragcontext",
     name: "RAGContext",
     type: "oss",
-    tag: "Multi-tenant RAG · \"Stripe for RAG\"",
-    period: "2026",
-    summary: "Multi-tenant RAG infrastructure that lets businesses build AI search on their data.",
+    tag: "Multi-tenant retrieval infrastructure",
+    period: "Feb – Mar 2026",
+    summary: "Multi-tenant RAG infrastructure for AI search over a business's own data.",
     description:
-      "A multi-tenant RAG platform with pgvector + Qdrant dual vector backends and Drizzle ORM + Postgres RLS enforcing tenant isolation across 28+ TypeScript packages. Semantic chunking, pluggable connectors, circuit breakers (opossum), BullMQ ingestion workers, reranking, and an MCP server app for Claude integration.",
-    stack: ["Drizzle", "PostgreSQL", "pgvector", "Qdrant", "BullMQ", "MCP", "Opossum"],
+      "A multi-tenant retrieval platform with pgvector and Qdrant backends, Postgres row-level security for tenant isolation, semantic chunking, BullMQ ingestion workers and an MCP server.",
+    stack: ["PostgreSQL", "pgvector", "Qdrant", "Drizzle", "BullMQ", "MCP"],
     image: null,
     links: [{ label: "GitHub", href: "https://github.com/iEmmanuel104/ragcontext", kind: "repo" }],
-    featured: true,
-  },
-  {
-    slug: "podx",
-    name: "PodX",
-    type: "oss",
-    tag: "On-chain video meetings",
-    period: "2025",
-    summary: "Web3 video conferencing with token-gated calls and on-chain monetization.",
-    description:
-      "A Web3 video-conferencing platform (Next.js + Express, dual Postgres/MongoDB) integrating Privy smart wallets, Coinbase OnchainKit, the Stream.io video SDK and Alchemy Account Abstraction for gasless, token-gated calls. Monetization layer with on-chain tipping (Viem/Ethers), POAP ERC-1155 minting for attendees, user-streak gamification and paymaster-subsidized transactions.",
-    stack: ["Next.js", "Express", "Privy", "Coinbase OnchainKit", "Stream.io", "Alchemy AA", "Viem", "Solidity"],
-    image: podx,
-    links: [
-      { label: "Live demo", href: "https://www.podx.fun", kind: "demo" },
-      { label: "GitHub", href: "https://github.com/iEmmanuel104/PODX", kind: "repo" },
-    ],
     featured: true,
   },
   {
@@ -82,10 +117,10 @@ export const projects: Project[] = [
     name: "expo-shipkit",
     type: "oss",
     tag: "Expo deployment CLI · npm",
-    period: "2026",
+    period: "Jan – May 2026",
     summary: "Open-source CLI automating Expo/EAS builds and App Store / Play Store submission.",
     description:
-      "A published TypeScript CLI (npm v2.1.0, MIT) that automates the Expo/EAS build process and App Store / Play Store submission, with version tracking, SDK change detection and interactive credential management.",
+      "A published TypeScript CLI (npm v2.1.0, MIT) that automates Expo/EAS builds and App Store / Play Store submission, with version tracking and credential management.",
     stack: ["TypeScript", "Expo", "EAS Build", "Commander.js", "npm"],
     image: null,
     links: [
@@ -95,15 +130,32 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "podx",
+    name: "PodX",
+    type: "oss",
+    tag: "On-chain video meetings",
+    period: "Feb – Mar 2025",
+    summary: "Web3 video conferencing with token-gated calls and on-chain tipping.",
+    description:
+      "A Web3 video-conferencing app (Next.js + Express) with smart wallets, gasless token-gated calls, on-chain tipping and attendee NFTs.",
+    stack: ["Next.js", "Express", "Privy", "Coinbase OnchainKit", "Stream.io", "Viem", "Solidity"],
+    image: podx,
+    links: [
+      { label: "Live demo", href: "https://www.podx.fun", kind: "demo" },
+      { label: "GitHub", href: "https://github.com/iEmmanuel104/PODX", kind: "repo" },
+    ],
+    featured: false,
+  },
+  {
     slug: "autovidit",
     name: "AutoVidit",
     type: "oss",
-    tag: "AI video generation",
-    period: "2026",
-    summary: "Serverless pipeline that generates TikTok-ready videos with AI.",
+    tag: "Automated short-video generation",
+    period: "Feb 2026",
+    summary: "A pipeline that writes, illustrates and voices short videos automatically.",
     description:
-      "A serverless video pipeline (Node API + Python worker, BullMQ) chaining LLM script generation (Gemini 1.5 → Groq fallback), image generation (Leonardo/Ideogram) and edge-tts voice synthesis, with Supabase auth and a quota-aware job dispatcher.",
-    stack: ["Node.js", "Python", "BullMQ", "Gemini 1.5", "Groq", "edge-tts", "Supabase"],
+      "A video pipeline (Node API + Python worker, BullMQ) chaining LLM script generation, image generation and text-to-speech with a quota-aware job dispatcher.",
+    stack: ["Node.js", "Python", "BullMQ", "Gemini", "Groq", "edge-tts"],
     image: null,
     links: [{ label: "GitHub", href: "https://github.com/iEmmanuel104/autovidit", kind: "repo" }],
     featured: false,
@@ -111,14 +163,56 @@ export const projects: Project[] = [
 
   // ── Shipped products (client work) ─────────────────────────────────────────
   {
+    slug: "gritgateway",
+    name: "Grit Gateway",
+    type: "product",
+    tag: "AI mentorship platform · client",
+    period: "Apr – Jun 2026",
+    summary: "AI scoring and admin tooling for a talent platform serving African students.",
+    description:
+      "Rebuilt the platform's AI scoring on Next.js 16 Server Actions, Firebase and the Vercel AI SDK with Claude, and fixed structured-output failures by moving to the gateway's native Anthropic endpoint. Cut Firestore quota pressure with shared Redis caches and batched reads, and added a self-draining scoring queue, AI cost tracking, multi-cohort admin tools and Playwright end-to-end tests.",
+    stack: ["Next.js 16", "Firebase", "Vercel AI SDK", "Anthropic Claude", "Redis", "Playwright"],
+    image: gritgateway,
+    links: [{ label: "Visit site", href: "https://gritgateway.com", kind: "demo" }],
+    featured: false,
+  },
+  {
+    slug: "citrava-global",
+    name: "Citrava Global",
+    type: "product",
+    tag: "Company site & CMS · client, Netherlands",
+    period: "Oct – Dec 2026",
+    summary: "Server-rendered company site and CMS for a Dutch training business.",
+    description:
+      "A server-rendered site and CMS (Fastify + Nunjucks + Prisma/PostgreSQL, React admin) with a Cloudflare Worker + R2 media pipeline, scroll-driven GSAP/Three.js motion, Playwright checks and a Docker deploy.",
+    stack: ["Fastify", "Nunjucks", "Prisma", "PostgreSQL", "React", "Cloudflare R2", "GSAP", "Three.js"],
+    image: citrava,
+    links: [{ label: "Visit site", href: "https://www.citravaglobal.nl", kind: "demo" }],
+    featured: false,
+  },
+  {
+    slug: "hope-delivery",
+    name: "The Hope Delivery Foundation",
+    type: "product",
+    tag: "Nonprofit donation platform · Canada",
+    period: "Aug 2026",
+    summary: "Donation and content platform for a Canadian nonprofit.",
+    description:
+      "A Fastify + Prisma + PostgreSQL API with Stripe Checkout and idempotent webhook reconciliation, argon2 admin auth with an audit log, and a CMS-style admin console, hosted for near-zero cost.",
+    stack: ["Fastify", "Prisma", "PostgreSQL", "Stripe Checkout", "argon2"],
+    image: hopedelivery,
+    links: [{ label: "Visit site", href: "https://thehopedeliveryfoundation.ca", kind: "demo" }],
+    featured: false,
+  },
+  {
     slug: "royalti",
     name: "Royalti.io",
     type: "product",
     tag: "Music royalty platform",
     period: "Shipped",
-    summary: "Multi-tenant music royalty engine — DDEX distribution + BigQuery analytics.",
+    summary: "Multi-tenant music-royalty SaaS with DDEX distribution and BigQuery analytics.",
     description:
-      "A multi-tenant music royalty platform processing 50K+ daily events: DDEX distribution across 200+ DSP providers, a BigQuery analytics pipeline and a Claude-powered MCP analytics layer.",
+      "A multi-tenant music-royalty platform processing 50K+ events a day: a DDEX engine across 200+ streaming providers, a BigQuery analytics pipeline and an MCP server with 123+ typed tools for AI-driven analytics.",
     stack: ["TypeScript", "Express", "PostgreSQL", "BigQuery", "GCP", "Stripe"],
     image: royalti,
     links: [{ label: "Visit site", href: "https://royalti.io", kind: "demo" }],
@@ -130,9 +224,9 @@ export const projects: Project[] = [
     type: "product",
     tag: "Social + events platform",
     period: "Shipped · iOS · Android",
-    summary: "LinkedIn-style professional social + events network across web and mobile.",
+    summary: "A US social and events network across web, iOS and Android.",
     description:
-      "A professional social + events platform spanning web, iOS, Android and admin — real-time chat, multi-platform payments and ticketing integrations, live on the App Store and Play Store.",
+      "A social and events platform spanning web, iOS, Android and admin, with real-time chat, Stripe and in-app purchase payments, and ticketing integrations. Live on the App Store and Play Store.",
     stack: ["React", "Expo", "Express", "Socket.io", "Prisma", "Stripe"],
     image: blkat,
     links: [{ label: "Visit site", href: "https://blkat.org", kind: "demo" }],
@@ -146,7 +240,7 @@ export const projects: Project[] = [
     period: "Shipped",
     summary: "Blockchain real-estate investment platform with fractional ownership.",
     description:
-      "A blockchain-based real-estate investment platform with smart-contract portfolio tracking, listing tokenization and on-chain settlement paired with off-chain compliance.",
+      "A real-estate investment platform with tokenised listings, fractional ownership and on-chain settlement tied to off-chain KYC/AML checks.",
     stack: ["Solidity", "Web3", "Node.js", "Smart Contracts"],
     image: shortlet,
     links: [{ label: "Visit site", href: "https://www.shortlet-lagos.com", kind: "demo" }],
@@ -158,10 +252,10 @@ export const projects: Project[] = [
     type: "product",
     tag: "Real-time sports chat",
     period: "Shipped",
-    summary: "Multi-sport live-chat platform with sub-100ms message latency.",
+    summary: "Multi-sport live chat with sub-100ms message latency.",
     description:
-      "A real-time multi-sport live-chat platform built on a NestJS + Socket.io gateway with match-indexed threads, Redis pub/sub and resilient reconnection for mobile networks.",
-    stack: ["NestJS", "Socket.io", "TypeORM", "PostgreSQL", "Redis"],
+      "Real-time multi-sport live chat on a NestJS + Socket.io gateway with Redis pub/sub across replicas, plus an offline-first chat module in the Flutter app.",
+    stack: ["NestJS", "Socket.io", "PostgreSQL", "Redis", "Flutter"],
     image: sportboo,
     links: [{ label: "Visit site", href: "https://www.sportboo.app/", kind: "demo" }],
     featured: false,
@@ -172,9 +266,9 @@ export const projects: Project[] = [
     type: "product",
     tag: "Digital marketing site",
     period: "Shipped",
-    summary: "Responsive marketing platform delivered as project coordinator.",
+    summary: "Mobile-first marketing site delivered as project coordinator.",
     description:
-      "A responsive, mobile-first digital-marketing web platform delivered end-to-end leading a 3-person agile team, increasing site reach by 20%.",
+      "A mobile-first marketing website delivered with a three-person team from design to deployment; domain and hosting changes grew site reach by 20%.",
     stack: ["JavaScript", "Mobile-first", "Hosting"],
     image: byinks,
     links: [{ label: "Visit site", href: "https://byinksfoundation.org/", kind: "demo" }],

@@ -10,18 +10,18 @@ export interface Achievement {
 export const achievements: Achievement[] = [
   {
     title: "AWS Machine Learning Engineer Scholarship",
-    detail: "Gold Badge — selected scholarship cohort for the AWS ML Engineer track.",
+    detail: "Gold Badge, selected scholarship cohort for the AWS ML Engineer track.",
     year: "2022",
     kind: "award",
   },
   {
     title: "Access Bank Lagos City Marathon",
-    detail: "Finisher Medal — completed the full Lagos City Marathon.",
+    detail: "Finisher Medal. Completed the full Lagos City Marathon.",
     year: "2026",
     kind: "award",
   },
   {
-    title: "President, Red Cross Society — NYSC",
+    title: "President, Red Cross Society (NYSC)",
     detail:
       "Led the Red Cross Society chapter during national service: coordinated first-aid workshops, blood-donation drives and community outreach, managing diverse volunteer teams.",
     year: "2023",
@@ -39,9 +39,9 @@ export interface Education {
 export const education: Education[] = [
   {
     institution: "University of Benin",
-    credential: "B.Eng — First Class Honours",
+    credential: "B.Eng, Mechanical Engineering · First Class Honours",
     detail:
-      "Engineering degree with a final-year dissertation on an electric bicycle prototype.",
+      "First Class Honours (4.56/5.0), 2016 – 2021. Final-year dissertation on an electric bicycle prototype.",
     period: "Benin City, Nigeria",
   },
 ];

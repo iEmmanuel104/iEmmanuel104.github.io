@@ -1,5 +1,5 @@
 // ───────────────────────────────────────────────────────────────────────────
-// SINGLE SOURCE OF TRUTH — top-level profile / identity.
+// SINGLE SOURCE OF TRUTH: top-level profile / identity.
 // Edit this file to update the hero, about section, contact and meta tags.
 // ───────────────────────────────────────────────────────────────────────────
 
@@ -22,28 +22,28 @@ export const profile = {
     "Backend & Microservices Architect",
   ],
   title: "Senior Software Engineer",
-  tagline: "Web3 · AI/LLM Agents · Scalable Microservices",
+  tagline: "TypeScript · Mobile · AI/LLM Platforms",
   location: "Lagos, Nigeria",
   availability: "Open to remote roles & relocation",
   email: "Emmanuel.umukoro22@gmail.com",
   cv: "/cv/UmukoroEmmanuel.pdf",
 
   // The canonical professional summary (verbatim from the CV).
-  bio: "Senior Software Engineer with 5+ years architecting production-grade systems at the intersection of Web3, AI/LLM agents, and scalable microservices. I lead end-to-end delivery of complex platforms — from a multi-tenant music royalty engine processing 50K+ daily events to blockchain-backed identity verification with zero-knowledge proofs — and ship AI agent frameworks (MCP, LangChain, Vercel AI SDK) in production.",
+  bio: "Software engineer with nearly five years building and running production systems in TypeScript, Node.js and PostgreSQL, across multi-tenant SaaS, payments, identity verification, mobile apps and AI pipelines. Led engineering on a US social and events platform (Blkat) and spent four years on a music-royalty SaaS (Royalti.io) that processes 50K+ events a day from 200+ streaming providers. Most recently architected SecureMe, an identity-verification platform with 649 API operations and 445 test files, and built Umbrelar, an AI marketing platform whose 14 model-routed agents create and publish content across six social networks.",
 
   // A few headline narrative paragraphs for the About section.
   about: [
-    "I build the systems behind the product. Over the last five years I've architected and shipped production platforms across fintech, identity verification, real-time communication, music royalties and AI agents — usually owning the backend end-to-end and frequently the full stack, mobile and admin surfaces too.",
-    "My sweet spot is the intersection of three demanding domains: scalable microservices (event-driven pipelines, multi-tenant SaaS, horizontal real-time messaging), Web3 (Solidity, ZK-SNARKs, account abstraction, on-chain settlement), and AI/LLM agents (MCP servers, RAG infrastructure, LLM-powered automation). I care about API-first design, observability, and code that survives contact with real traffic.",
-    "I'm currently the Founding Backend Engineer at Synquanta, building an AI-driven lead-research-to-sales pipeline, while open-sourcing developer tooling like DeployX and expo-shipkit.",
+    "I build the systems behind the product. For nearly five years I've architected and shipped production platforms across payments, identity verification, real-time communication, music royalties, mobile and AI, usually owning the backend end-to-end and often the full stack, mobile app and admin console too.",
+    "Most of my work is TypeScript, Node.js and PostgreSQL: multi-tenant SaaS, queue-driven pipelines, Stripe and in-app purchase payments, and Expo apps on iOS and Android. On the AI side I build MCP servers, model-routed agents and evaluation loops that catch bad output before a user sees it. I also do QA properly: I've written 279 test cases and filed 79 defects on a Toptal mobile engagement, and I verify fixes by reverting them and watching a test fail.",
+    "I'm currently running Synquanta, where I lead engineering on client platforms like SecureMe, and building Umbrelar, an AI marketing platform for small businesses. On the side I open-source tools like Fyngarin, DeployX and expo-shipkit.",
   ],
 
   // Headline metrics surfaced near the hero / about.
   stats: [
-    { value: "5+", label: "Years shipping production systems" },
-    { value: "10", label: "Engineering roles delivered" },
-    { value: "400K+", label: "Lines in a single platform" },
+    { value: "12", label: "Engineering roles delivered" },
     { value: "50K+", label: "Daily events processed" },
+    { value: "649", label: "API operations on SecureMe" },
+    { value: "14", label: "AI agents in Umbrelar" },
   ],
 
   // The strengths the user explicitly wants outlined clearly.
@@ -63,13 +63,13 @@ export const profile = {
     {
       title: "AI / LLM Agents",
       blurb:
-        "Production MCP servers (123+ typed tools), multi-tenant RAG infrastructure, Anthropic/OpenAI/Gemini integrations, and AI-driven automation with the Vercel AI SDK & LangChain.",
+        "Production MCP servers (123+ typed tools), model-routed agents on the Vercel AI SDK with OpenRouter fallback, multi-tenant RAG, and Langfuse-scored evaluation loops.",
       icon: "sparkles",
     },
     {
       title: "Full-Stack & Mobile",
       blurb:
-        "Next.js/React/SvelteKit web, React Native + Expo cross-platform apps with native auth, IAP and OTA updates, plus admin dashboards — shipped across web, iOS and Android.",
+        "Next.js/React/SvelteKit web, React Native + Expo cross-platform apps with native auth, IAP and OTA updates, plus admin dashboards, shipped across web, iOS and Android.",
       icon: "smartphone",
     },
   ],
