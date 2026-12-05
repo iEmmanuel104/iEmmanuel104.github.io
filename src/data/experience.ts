@@ -57,9 +57,9 @@ export const experience: Experience[] = [
   },
   {
     company: "Revelo",
-    role: "AI Trainer / LLM Evaluator (Contract)",
+    role: "AI Trainer / LLM Evaluator (Contract, ongoing)",
     start: "Feb 2026",
-    end: "Apr 2026",
+    end: "Present",
     location: "Remote",
     summary:
       "Evaluated AI coding-agent work on real open-source Python issues.",
