@@ -41,7 +41,7 @@ export const education: Education[] = [
     institution: "University of Benin",
     credential: "B.Eng, Mechanical Engineering · First Class Honours",
     detail:
-      "First Class Honours (4.56/5.0), 2016 – 2021. Final-year dissertation on an electric bicycle prototype.",
+      "First Class Honours (4.56/5.0), 2016 – 2023. Final-year dissertation on an electric bicycle prototype.",
     period: "Benin City, Nigeria",
   },
 ];
